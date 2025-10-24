@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "DepSec Scanner",
+  "description": "Analisa vulnerabilidades de pacotes NPM usando o backend de segurança.",
+  "version": "1.0",
+  "permissions": ["activeTab", "scripting", "tabs"],
+  "host_permissions": ["https://www.npmjs.com/*", "http://localhost:8080/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/bug.png",
+      "48": "icons/bug.png",
+      "128": "icons/bug.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.npmjs.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
